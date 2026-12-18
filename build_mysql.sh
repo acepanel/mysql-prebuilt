@@ -79,14 +79,15 @@ WITH_SYSTEMD=ON
 [[ ${channel} == "mariadb" ]] && WITH_SYSTEMD="yes"
 
 # 配置编译选项
-# INSTALL_SYSCONFDIR 和 PLUGIN_ 是 MariaDB 特有选项
+# DEFAULT_SYSCONFDIR 和 PLUGIN_ 是 MariaDB 特有选项
+# MariaDB 不认 SYSCONFDIR，用 DEFAULT_SYSCONFDIR 指定配置搜索目录；不用 INSTALL_SYSCONFDIR，否则会装上默认的 my.cnf 与 logrotate 配置
 cmake -G Ninja .. \
     -DCMAKE_C_COMPILER=gcc \
     -DCMAKE_CXX_COMPILER=g++ \
     -DCMAKE_INSTALL_PREFIX=${mysql_path} \
     -DMYSQL_DATADIR=${mysql_path}/data \
     -DSYSCONFDIR=${mysql_path}/conf \
-    -DINSTALL_SYSCONFDIR=${mysql_path}/conf \
+    -DDEFAULT_SYSCONFDIR=${mysql_path}/conf \
     -DWITH_MYISAM_STORAGE_ENGINE=1 \
     -DWITH_INNOBASE_STORAGE_ENGINE=1 \
     -DWITH_ARCHIVE_STORAGE_ENGINE=0 \
@@ -167,8 +168,6 @@ rm -rf ${mysql_path}/bin/mysql_client_test*
 rm -rf ${mysql_path}/bin/mysqltest*
 rm -rf ${mysql_path}/bin/rcmysql # MariaDB 一个奇怪的文件
 rm -rf ${mysql_path}/bin/mysql_embedded
-# MariaDB 会装上默认的 conf/my.cnf（含 !includedir /etc/my.cnf.d）和 logrotate 配置，配置由面板生成，更新时解压会覆盖面板配置导致无法启动
-rm -rf ${mysql_path}/conf
 # MariaDB 的基准测试脚本
 rm -rf ${mysql_path}/sql-bench
 
