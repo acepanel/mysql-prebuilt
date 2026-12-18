@@ -167,6 +167,10 @@ rm -rf ${mysql_path}/bin/mysql_client_test*
 rm -rf ${mysql_path}/bin/mysqltest*
 rm -rf ${mysql_path}/bin/rcmysql # MariaDB 一个奇怪的文件
 rm -rf ${mysql_path}/bin/mysql_embedded
+# MariaDB 会装上默认的 conf/my.cnf（含 !includedir /etc/my.cnf.d）和 logrotate 配置，配置由面板生成，更新时解压会覆盖面板配置导致无法启动
+rm -rf ${mysql_path}/conf
+# MariaDB 的基准测试脚本
+rm -rf ${mysql_path}/sql-bench
 
 # 精简压缩
 strip -s ${mysql_path}/bin/*
