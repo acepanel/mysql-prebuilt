@@ -14,17 +14,18 @@ jobs:
       fail-fast: false
       matrix:
         mysql:
-          - { channel: "mariadb", slug: "114", version: "11.4.13" }
-          - { channel: "mariadb", slug: "118", version: "11.8.9" }
-          - { channel: "mariadb", slug: "123", version: "12.3.3" }
+          - { channel: "mariadb", slug: "114", version: "11.4.14" }
+          - { channel: "mariadb", slug: "118", version: "11.8.10" }
+          - { channel: "mariadb", slug: "123", version: "12.3.4" }
           - { channel: "mysql", slug: "57", version: "5.7.44" }
           - { channel: "mysql", slug: "80", version: "8.0.46" }
-          - { channel: "mysql", slug: "84", version: "8.4.11" }
-          - { channel: "mysql", slug: "97", version: "9.7.2" }
+          - { channel: "mysql", slug: "84", version: "8.4.13.1" }
+          - { channel: "mysql", slug: "97", version: "9.7.4.1" }
           - { channel: "percona", slug: "57", version: "5.7.44-60" }
-          - { channel: "percona", slug: "80", version: "8.0.46-39" }
-          - { channel: "percona", slug: "84", version: "8.4.11-11" }
-          - { channel: "percona", slug: "97", version: "9.7.2-2" }
+          # Percona 8.0 已 EOL，上游删除了 Percona-Server-8.0.46-39 tag，无法重新构建，沿用下载站现有的预编译包
+          # - { channel: "percona", slug: "80", version: "8.0.46-39" }
+          - { channel: "percona", slug: "84", version: "8.4.13-13" }
+          - { channel: "percona", slug: "97", version: "9.7.4-4" }
         os:
           # Debian
           - { name: "debian", version: "12", image: "debian:12" }
